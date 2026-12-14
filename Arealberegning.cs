@@ -1,28 +1,27 @@
 public abstract class Shapes
 {
-    public double radius;
-    public double height;
-    public double length;
-    
     public abstract double GetArea();
   
 }
 public class Cirkel : Shapes
 {
+    double radius;
     public Cirkel(double shapeRadius)
     {
         radius = shapeRadius;
     }
     public override double GetArea()
     {
-        return radius * 3.14 * radius * 3.14;
+        return radius * radius * 3.14;
         
     }
 }
 
 public class Rektangel : Shapes
 {
-      public Rektangel(double shapeHeight, double shapeLength)
+    double height;
+    double length;
+    public Rektangel(double shapeHeight, double shapeLength)
     {
         height = shapeHeight;
         length = shapeLength;
@@ -31,17 +30,38 @@ public class Rektangel : Shapes
     public override double GetArea()
     {
         return height * length;
+    }
+}
+
+public class Trekant : Shapes
+{
+    double a;
+    double b;
+    double c;
+    
+    public Trekant(double shapea, double shapeb)
+    {
+        a = shapea;
+        b = shapeb;
+        c = Math.Sqrt(a*a+b*b);
         
+    }
+
+    public override double GetArea()
+    {
+        double s = 2/(a+b+c);
+        return Math.Sqrt(s-(s-a)*(s-b)*(s-c));
     }
 }
 
 class Program{
     static void Main()
     {
-        Cirkel cirkel = new(10);
-        Rektangel rektangel = new(10,10);
+        List<Shapes> shapes = [new Cirkel(10), new Rektangel(10,10), new Trekant(10,10)]; 
 
-        Console.WriteLine(cirkel.GetArea());
-        Console.WriteLine(rektangel.GetArea());
+        foreach (Shapes i in shapes)
+        {
+            Console.WriteLine(i.GetArea());
+        }
     }
 }
