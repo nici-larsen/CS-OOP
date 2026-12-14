@@ -54,7 +54,8 @@ public class Trekant : Shapes
     }
 }
 
-class Program{
+class Program
+{
     static void Main()
     {
         List<Shapes> shapes = [new Cirkel(10), new Rektangel(10,10), new Trekant(10,10)]; 
