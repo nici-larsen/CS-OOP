@@ -11,6 +11,16 @@ public class Cat : Animal
     }
 }
 
+public class MaineCoon : Cat
+{
+    
+}
+
+public class EgyptianMau : Cat
+{
+    
+}
+
 public class Dog : Animal
 {
     public override string Sound()
@@ -19,16 +29,24 @@ public class Dog : Animal
     }
 }
 
+public class Collie : Dog
+{
+    
+}
+
+public class Labrador : Dog
+{
+    
+}
 class Program
 {
     static void Main()
     {
-        List<Animal> animals = [new Cat(), new Dog()];
+        List<Animal> animals = [new MaineCoon(), new EgyptianMau(), new Collie(), new Labrador()];
 
         foreach(Animal i in animals)
         {
             Console.WriteLine(i.Sound());
         }
-        
     }
 }
